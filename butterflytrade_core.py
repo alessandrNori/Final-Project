@@ -180,15 +180,3 @@ pnl_exact = np.array([portfolio_value(bonds, y0 + s/10000.0, q) - V0 for s in sh
 Conv = portfolio_convexity(bonds, y0, q, h=1e-4)
 dy = shifts_bp / 10000.0
 pnl_quad = 0.5 * Conv * (dy ** 2)
-
-# Plot
-plt.figure()
-plt.plot(shifts_bp, pnl_exact, label="Exact repricing P&L")
-plt.plot(shifts_bp, pnl_quad,  label=r"Quadratic approx: $0.5\,\mathrm{Conv}\,(\Delta y)^2$")
-plt.axhline(0.0)
-plt.axvline(0.0)
-plt.title("Cash- & DV01-neutral Butterfly — Exact P&L vs 0.5·Conv·(Δy)^2")
-plt.xlabel("Parallel shift (bp)")
-plt.ylabel("P&L ($)")
-plt.legend()
-plt.show()
